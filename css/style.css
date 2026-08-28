@@ -533,19 +533,24 @@ body {
 .gallery-image {
     position: relative;
     overflow: hidden;
-    height: 280px;
+    height: 350px;
     background: #e8f4f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .gallery-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform 0.5s ease;
+    background: #fff;
+    padding: 10px;
 }
 
 .gallery-item:hover .gallery-image img {
-    transform: scale(1.08);
+    transform: scale(1.05);
 }
 
 .gallery-overlay {
@@ -577,7 +582,22 @@ body {
     letter-spacing: 1px;
     backdrop-filter: blur(5px);
 }
+/* Адаптивность для галереи */
+@media (max-width: 768px) {
+    .gallery-image {
+        height: 300px;
+    }
+}
 
+@media (max-width: 480px) {
+    .gallery-image {
+        height: 250px;
+    }
+    
+    .gallery-image img {
+        padding: 5px;
+    }
+}
 /* ===== СТРАНИЦА КОНТАКТОВ ===== */
 .contacts-section {
     padding: 60px 0 40px;
@@ -941,5 +961,134 @@ body {
     
     .page-title {
         font-size: 2.2rem;
+    }
+}
+/* ===== ЛАЙТБОКС ===== */
+#lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    padding: 40px;
+}
+
+#lightbox.active {
+    display: flex;
+}
+
+.lightbox-img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: lightboxFade 0.3s ease;
+    cursor: default;
+    background: #fff;
+    padding: 10px;
+}
+
+@keyframes lightboxFade {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 25px;
+    right: 35px;
+    font-size: 3rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10000;
+    font-weight: 300;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.lightbox-close:hover {
+    transform: rotate(90deg);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-prev,
+.lightbox-next {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10000;
+    padding: 20px 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    opacity: 0.6;
+    user-select: none;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+/* Адаптив для лайтбокса */
+@media (max-width: 768px) {
+    #lightbox {
+        padding: 15px;
+    }
+    
+    .lightbox-img {
+        max-width: 95%;
+        max-height: 75vh;
+    }
+    
+    .lightbox-close {
+        top: 15px;
+        right: 15px;
+        font-size: 2.2rem;
+        width: 40px;
+        height: 40px;
+    }
+    
+    .lightbox-prev,
+    .lightbox-next {
+        font-size: 2rem;
+        padding: 15px 10px;
+        top: auto;
+        bottom: 20px;
+        transform: none;
+        background: rgba(0, 0, 0, 0.4);
+    }
+    
+    .lightbox-prev {
+        left: 15px;
+    }
+    
+    .lightbox-next {
+        right: 15px;
     }
 }

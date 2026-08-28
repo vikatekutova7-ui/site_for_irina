@@ -107,3 +107,106 @@ document.addEventListener('mouseover', function(e) {
         }
     }
 });
+// ===== ЛАЙТБОКС ДЛЯ ГАЛЕРЕИ =====
+document.addEventListener('DOMContentLoaded', function() {
+    // Создаем элементы для лайтбокса
+    const lightbox = document.createElement('div');
+    lightbox.id = 'lightbox';
+    lightbox.innerHTML = `
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-img" src="" alt="Увеличенное фото">
+        <span class="lightbox-prev">&#10094;</span>
+        <span class="lightbox-next">&#10095;</span>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lightboxImg = lightbox.querySelector('.lightbox-img');
+    const closeBtn = lightbox.querySelector('.lightbox-close');
+    const prevBtn = lightbox.querySelector('.lightbox-prev');
+    const nextBtn = lightbox.querySelector('.lightbox-next');
+    
+    let currentIndex = 0;
+    let images = [];
+
+    // Собираем все фото из галереи
+    function updateImages() {
+        images = document.querySelectorAll('.gallery-image img');
+    }
+    updateImages();
+
+    // Открытие лайтбокса
+    document.querySelectorAll('.gallery-image img').forEach((img, index) => {
+        img.addEventListener('click', function(e) {
+            e.stopPropagation();
+            currentIndex = index;
+            openLightbox(this.src);
+        });
+    });
+
+    function openLightbox(src) {
+        lightboxImg.src = src;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        updateButtons();
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function changeImage(direction) {
+        const total = images.length;
+        currentIndex = (currentIndex + direction + total) % total;
+        lightboxImg.src = images[currentIndex].src;
+        updateButtons();
+    }
+
+    function updateButtons() {
+        prevBtn.style.display = images.length > 1 ? 'block' : 'none';
+        nextBtn.style.display = images.length > 1 ? 'block' : 'none';
+    }
+
+    // Закрытие
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e) {
+        if (e.target === this) closeLightbox();
+    });
+
+    // Переключение
+    prevBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        changeImage(-1);
+    });
+
+    nextBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        changeImage(1);
+    });
+
+    // Клавиши
+    document.addEventListener('keydown', function(e) {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') changeImage(-1);
+        if (e.key === 'ArrowRight') changeImage(1);
+    });
+
+    // Обновляем список фото при загрузке страницы
+    const observer = new MutationObserver(updateImages);
+    observer.observe(document.querySelector('.gallery-grid'), { childList: true, subtree: true });
+
+    // Свайп для телефонов
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+
+    lightbox.addEventListener('touchend', function(e) {
+        const touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+            changeImage(diff > 0 ? 1 : -1);
+        }
+    });
+});
