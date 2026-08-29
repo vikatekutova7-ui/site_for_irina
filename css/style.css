@@ -34,6 +34,7 @@ body {
 }
 
 /* ===== ШАПКА ===== */
+
 .header {
     background: linear-gradient(135deg, #e4c9a7 0%, #f0e8e0 100%);
     padding: 20px 0;
@@ -155,72 +156,47 @@ body {
     width: 100%;
     text-align: center;
 }
-
-/* ===== ГЕРОЙ ===== */
+/* ===== ГЕРОЙ СЕКЦИЯ ===== */
 .hero {
-    padding: 100px 0 130px;
-    background: linear-gradient(160deg, #faf6f1 0%, #f0e8e0 40%, #e8ddd2 100%);
     position: relative;
+    padding: 0;
+    background: linear-gradient(160deg, #faf6f1 0%, #f0e8e0 100%);
     overflow: hidden;
-}
-
-.hero::before {
-    content: '';
-    position: absolute;
-    top: -40%;
-    right: -10%;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(184, 150, 74, 0.06) 0%, transparent 70%);
-    border-radius: 50%;
-}
-
-.hero::after {
-    content: '';
-    position: absolute;
-    bottom: -30%;
-    left: -10%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(184, 150, 74, 0.04) 0%, transparent 70%);
-    border-radius: 50%;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
 }
 
 .hero .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 60px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
+    width: 100%;
+    padding-top: 30px;
 }
 
 .hero-content {
-    flex: 1;
+    max-width: 550px;
+    padding: 20px 0;
 }
 
 .hero-tag {
     display: inline-block;
     color: #b8964a;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     letter-spacing: 6px;
     text-transform: uppercase;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     font-weight: 400;
     opacity: 0.7;
 }
 
 .hero-title {
     font-family: 'Good Vibes Pro', cursive;
-    font-size: 4.2rem;
+    font-size: 4rem;
     color: #2c2420;
-    line-height: 1.1;
-    margin-bottom: 25px;
+    line-height: 1.15;
+    margin-bottom: 20px;
     font-weight: 400;
-}
-
-.hero-title br {
-    display: none;
 }
 
 .hero-title span {
@@ -228,67 +204,99 @@ body {
 }
 
 .hero-text {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: #6a5e52;
-    margin-bottom: 40px;
+    margin-bottom: 35px;
     font-weight: 300;
-    letter-spacing: 0.5px;
     line-height: 1.8;
 }
 
-.hero-decoration {
-    flex: 0 0 320px;
-    height: 320px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(184, 150, 74, 0.08) 0%, rgba(184, 150, 74, 0.02) 70%);
-    position: relative;
-    border: 1px solid rgba(184, 150, 74, 0.12);
-}
-
-.circle-decoration {
+/* ===== РУКИ СВЕРХУ ===== */
+.hero-hands {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 200px;
-    height: 200px;
-    border: 1px solid rgba(184, 150, 74, 0.15);
-    border-radius: 50%;
-    animation: pulse 4s ease-in-out infinite;
+    top: 0;
+    right: 0;
+    width: 50%;
+    max-width: 650px;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    justify-content: flex-end;
+    opacity: 0.85;
 }
 
-.circle-decoration::before {
-    content: '✦';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 4.5rem;
-    color: #b8964a;
-    opacity: 0.15;
+.hands-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.04));
 }
 
-@keyframes pulse {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-    50% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.5; }
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1200px) {
+    .hero-hands {
+        width: 45%;
+        max-width: 550px;
+    }
 }
 
-/* ===== СЕКЦИИ ===== */
-.section-title {
-    font-family: 'Good Vibes Pro', cursive;
-    font-size: 2.8rem;
-    color: #2c2420;
-    margin-bottom: 30px;
-    font-weight: 400;
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 3.2rem;
+    }
+    
+    .hero-hands {
+        width: 42%;
+        max-width: 450px;
+    }
 }
 
-.section-title.center {
-    text-align: center;
+@media (max-width: 768px) {
+    .hero {
+        min-height: auto;
+        padding: 20px 0 0;
+        align-items: flex-start;
+    }
+    
+    .hero .container {
+        padding-top: 10px;
+    }
+    
+    .hero-content {
+        text-align: center;
+        max-width: 100%;
+        padding: 10px 0;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-text br {
+        display: none;
+    }
+    
+    .hero-hands {
+        position: relative;
+        width: 70%;
+        max-width: 400px;
+        margin: -20px auto 0;
+        top: auto;
+        right: auto;
+        opacity: 1;
+    }
 }
 
-.section-title::after {
-    content: ' ✦';
-    color: #b8964a;
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-hands {
+        width: 80%;
+        max-width: 320px;
+        margin: -10px auto 0;
+    }
 }
 
 /* ===== О МАСТЕРЕ ===== */
@@ -307,7 +315,7 @@ body {
 }
 
 .about-image {
-    background: #f0e8e0;
+    background: #b8964a;
     border-radius: 0;
     padding: 20px;
     border: 1px solid rgba(180, 150, 120, 0.15);
@@ -344,7 +352,7 @@ body {
 }
 
 .about-description {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: #4a3e36;
     margin-bottom: 20px;
     font-weight: 300;
@@ -396,7 +404,7 @@ body {
 
 .advantage-icon {
     font-size: 2.5rem;
-    color: #b8964a;
+    color: #4d4129;
     margin-bottom: 20px;
     opacity: 0.6;
 }
